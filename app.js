@@ -1,7 +1,7 @@
 const firebaseConfig = {
   apiKey: "AIzaSyAAAr871lCnx8-Pb_8iotXYZE06x-Gp-Ls",
   authDomain: "https://firebaseapp.com",
-  databaseURL: "https://firebaseio.com",
+databaseURL: "https://firebaseio.com",
   projectId: "tcgs-group-of-schools",
   storageBucket: "tcgs-group-of-schools.firebasestorage.app",
   messagingSenderId: "364119808561",
