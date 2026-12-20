@@ -21,11 +21,6 @@ try {
   console.warn("Firebase Storage not initialized yet:", err);
 }
 
-  storage = firebase.storage();
-} catch (err) {
-  console.warn("Firebase Storage not initialized yet:", err);
-}
-
 const DEFAULT_ADMIN_EMAIL = "famousbestie162@gmail.com";
 const AFRICAN_COUNTRIES = [
   "Nigeria", "Ghana", "Kenya", "South Africa", "Cameroon", "Niger", "Benin", "Togo",
