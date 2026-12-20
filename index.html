@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCIS Group of Schools — Official Portal & App Download</title>
+  <link rel="shortcut icon" href="tcis_logo.jpg" type="images/x-icon"/>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- TOP ROYAL NAVY HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="tcis_logo.jpg" alt="TCIS Crest" class="crest-logo" onerror="this.style.display='none'" />
+      <div>
+        <h1>TCIS Group of Schools</h1>
+        <span id="branchSubtitle">Kano (Headquarters) &bull; TCIS Rivers State (Oyigbo &amp; Port Harcourt)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="#downloads" class="btn btn-gold"><i class="fa-brands fa-android"></i> Download Android App</a>
+      <button id="logoutBtn" class="btn btn-outline hidden" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+    </div>
+  </header>
+
+  <!-- HERO & FREE GITHUB APK DOWNLOAD BANNER -->
+  <section id="downloads" class="download-hero">
+    <div class="hero-content">
+      <span class="badge-gold">OFFICIAL SCHOOL PORTAL &amp; MOBILE APPS</span>
+      <h2>Tony Cheta Int'l Schools (TCIS) Digital Campus</h2>
+      <p>Connect across <strong>Kano (Headquarters)</strong> and <strong>TCIS Rivers State</strong> on the web or download our free Android apps directly from GitHub Releases—no Google Play Store required.</p>
+      <div class="apk-buttons">
+        <a id="mainApkLink" href="https://github.com/famousbestie162/tcis-portal/releases/latest/download/TCIS-Main-v1.0.apk" class="btn btn-gold btn-lg">
+          <i class="fa-solid fa-download"></i> Download TCIS Main App (.apk)
+        </a>
+        <a id="liteApkLink" href="https://github.com/famousbestie162/tcis-portal/releases/latest/download/TCIS-Lite-v1.0.apk" class="btn btn-navy-border btn-lg">
+          <i class="fa-solid fa-bolt"></i> Download TCIS Lite (.apk) — Low Data-coming Soon
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATION SECTION (SIGN IN & REGISTER) -->
+  <main id="authSection" class="container">
+    <div class="auth-tabs">
+      <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')"><i class="fa-solid fa-user-plus"></i> Join TCIS Group of Schools</button>
+    </div>
+
+    <!-- SIGN IN FORM -->
+    <form id="loginForm" class="card auth-card" onsubmit="handleLogin(event)">
+      <h2>Sign In to TCIS Portal</h2>
+      <p class="muted">Use the same account across the Web Portal, TCIS Main App, and TCIS Lite.</p>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="Email Address" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="button" class="eye-btn" onclick="togglePass('loginPassword', this)"><i class="fa-solid fa-eye"></i></button>
+      </div>
+
+      <div class="form-row-between">
+        <a href="#" onclick="handleForgotPassword(event)" class="link-navy">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-navy btn-block">Sign In</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="card auth-card hidden" onsubmit="handleRegister(event)">
+      <div class="red-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <strong>1. Please, if you are not a member of TCIS, kindly leave.</strong>
+      </div>
+      <div class="red-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <strong>2. Take notes of your registration detals,  do not fill in your wrong information, because it cannot be editable on your settings</strong>
+      </div>
+
+      <h2>Join TCIS Group of Schools</h2>
+      <p class="muted">Select your country, TCIS campus branch, and create your account</p>
+
+      <div class="input-group">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" id="regFullName" placeholder="Full Name" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-at"></i>
+        <input type="text" id="regUsername" placeholder="Username" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" id="regEmail" placeholder="Email Address" required />
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-venus-mars"></i>
+        <select id="regGender" required>
+          <option value="">Select Sex (Male / Female)</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-globe"></i>
+        <select id="regCountry" required></select>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-school"></i>
+        <select id="regBranch" required>
+          <option value="Kano (Headquarters)">Kano (Headquarters)</option>
+          <option value="TCIS Rivers State - Oyigbo">TCIS Rivers State - Oyigbo</option>
+          <option value="TCIS Rivers State - Port Harcourt">TCIS Rivers State - Port Harcourt</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-user-tag"></i>
+        <select id="regRole" onchange="toggleRoleExtraFields()" required>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="parent">Parent</option>
+        </select>
+      </div>
+
+      <!-- STUDENT ONBOARDING FIELDS -->
+      <div id="studentFields" class="role-box">
+        <h4><i class="fa-solid fa-graduation-cap"></i> Student Class &amp; Section Setup</h4>
+        <div class="input-group">
+          <i class="fa-solid fa-chalkboard"></i>
+          <select id="stuClass" onchange="updateStudentSections()">
+            <option value="Primary 1">Primary 1</option>
+            <option value="Primary 2">Primary 2</option>
+            <option value="Primary 3">Primary 3</option>
+            <option value="Primary 4">Primary 4</option>
+            <option value="Primary 5">Primary 5</option>
+            <option value="Primary 6">Primary 6</option>
+            <option value="JSS 1">JSS 1</option>
+            <option value="JSS 2">JSS 2</option>
+            <option value="JSS 3">JSS 3</option>
+            <option value="SS 1">SS 1</option>
+            <option value="SS 2" selected>SS 2</option>
+            <option value="SS 3">SS 3</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-layer-group"></i>
+          <select id="stuSection"></select>
+        </div>
+      </div>
+
+      <!-- PARENT ONBOARDING FIELDS -->
+      <div id="parentFields" class="role-box hidden">
+        <h4><i class="fa-solid fa-people-roof"></i> Parent Verification Details</h4>
+        <div class="input-group">
+          <i class="fa-solid fa-phone"></i>
+          <input type="tel" id="parPhone" placeholder="Phone Number (e.g., +234 800 000 0000)" />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-house-user"></i>
+          <input type="text" id="parFamilyName" placeholder="Enter your family name" />
+        </div>
+      </div>
+
+      <!-- TEACHER ONBOARDING FIELDS -->
+      <div id="teacherFields" class="role-box hidden">
+        <h4><i class="fa-solid fa-chalkboard-user"></i> Teacher Branch &amp; Form Class Setup</h4>
+        <p class="small-note">Locked to your selected school branch. Subjects for the year are assigned by your Branch Admin.</p>
+        <div class="input-group">
+          <i class="fa-solid fa-award"></i>
+          <input type="text" id="tchFormClass" placeholder="Form Teacher of Which Class (e.g., SS 2 Science or JSS 1 A)" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="regPassword" placeholder="Password" required />
+        <button type="button" class="eye-btn" onclick="togglePass('regPassword', this)"><i class="fa-solid fa-eye"></i></button>
+      </div>
+
+      <div class="input-group">
+        <i class="fa-solid fa-shield-halved"></i>
+        <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required />
+        <button type="button" class="eye-btn" onclick="togglePass('regConfirmPassword', this)"><i class="fa-solid fa-eye"></i></button>
+      </div>
+
+      <label class="rules-check">
+        <input type="checkbox" id="acceptRules" required />
+        <span>I accept the <strong>TCIS Group of Schools Community Rules &amp; Code of Conduct</strong>.</span>
+      </label>
+
+      <button type="submit" class="btn btn-gold btn-block">Create Account &amp; Enter Portal</button>
+    </form>
+  </main>
+
+  <!-- RESTRICTED ACCOUNT APPEAL SCREEN -->
+  <section id="restrictedSection" class="container hidden">
+    <div class="card alert-card">
+      <i class="fa-solid fa-ban big-red-icon"></i>
+      <h2>Account Restricted</h2>
+      <p class="appeal-msg">Sorry, you did not follow the rules according to our community standards. Please, you can appeal.</p>
+      <textarea id="appealText" rows="4" placeholder="Write your appeal message to the Branch Primary Admin..."></textarea>
+      <button class="btn btn-navy" onclick="submitRestrictionAppeal()">Submit Appeal</button>
+    </div>
+  </section>
+
+  <!-- MAIN PORTAL DASHBOARD (LOGGED IN) -->
+  <section id="portalDashboard" class="container hidden">
+    <div class="user-banner card">
+      <div>
+        <h3 id="welcomeUserTitle">Welcome</h3>
+        <span id="userBadgePill" class="badge-navy">Branch &bull; Role</span>
+      </div>
+      <div class="portal-nav">
+        <button class="nav-pill active" onclick="showPortalTab('feedTab', this)"><i class="fa-solid fa-newspaper"></i> General Feed</button>
+        <button class="nav-pill" onclick="showPortalTab('chatTab', this)"><i class="fa-solid fa-comments"></i> Branch Chats</button>
+        <button class="nav-pill" onclick="showPortalTab('locatorTab', this)"><i class="fa-solid fa-magnifying-glass-location"></i> Directory / Locator</button>
+        <button class="nav-pill" onclick="showPortalTab('liveTab', this)"><i class="fa-solid fa-tower-broadcast"></i> Admin Live</button>
+        <button class="nav-pill" onclick="showPortalTab('settingsTab', this)"><i class="fa-solid fa-gear"></i> Settings</button>
+        <button id="adminTabBtn" class="nav-pill hidden" onclick="showPortalTab('adminTab', this)"><i class="fa-solid fa-user-shield"></i> Admin Control</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: GENERAL FEED (TEXT, PHOTOS, VIDEOS + PINNED POSTS + AUTHOR EDIT + REPORT) -->
+    <div id="feedTab" class="portal-tab">
+      <div class="card post-composer">
+        <h4><i class="fa-solid fa-pen-to-square"></i> Publish to <span id="composerBranchLabel">Your Branch</span></h4>
+        <textarea id="postContent" rows="3" placeholder="Share an announcement, photo link, video update, or class note..."></textarea>
+        <div class="composer-row">
+          <input type="url" id="postMediaUrl" placeholder="Optional Photo or Video URL (https://...)" />
+          <select id="postTargetClass">
+            <option value="All">Audience: Entire Branch</option>
+            <option value="SS 1">Target: SS 1</option>
+            <option value="SS 2">Target: SS 2</option>
+            <option value="SS 3">Target: SS 3</option>
+            <option value="JSS 1">Target: JSS 1</option>
+            <option value="JSS 2">Target: JSS 2</option>
+            <option value="JSS 3">Target: JSS 3</option>
+            <option value="Primary">Target: Primary 1–6</option>
+          </select>
+          <button class="btn btn-navy" onclick="createPost()"><i class="fa-solid fa-paper-plane"></i> Post</button>
+        </div>
+      </div>
+      <div id="feedList"></div>
+    </div>
+
+    <!-- TAB 2: BRANCH CHATS (TEXT & VOICE NOTE LINKS ONLY — CALLS APP-ONLY) -->
+    <div id="chatTab" class="portal-tab hidden">
+      <div class="card">
+        <div class="form-row-between">
+          <h4><i class="fa-solid fa-comments"></i> Branch Messaging Room (Web Edition)</h4>
+          <span class="app-only-note"><i class="fa-solid fa-mobile-screen"></i> Voice &amp; Video Calls are available exclusively on the TCIS Android App.</span>
+        </div>
+        <div id="chatMessages" class="chat-box"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Type a compressed message (~500 bytes)..." />
+          <button class="btn btn-gold" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i> Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ROLE-ISOLATED DIRECTORY & LOCATOR -->
+    <div id="locatorTab" class="portal-tab hidden">
+      <div class="card">
+        <h4 id="locatorTitle"><i class="fa-solid fa-users"></i> Verified School Directory</h4>
+        <p id="locatorDesc" class="muted"></p>
+        <input type="text" id="locatorSearch" onkeyup="renderDirectory()" placeholder="Search by name, class, subject, or family name..." />
+        <div id="directoryGrid" class="directory-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ADMIN LIVE STREAMING -->
+    <div id="liveTab" class="portal-tab hidden">
+      <div class="card">
+        <h4><i class="fa-solid fa-tower-broadcast"></i> Admin Live Broadcast</h4>
+        <div id="adminLiveControls" class="hidden" style="margin-bottom:14px;">
+          <input type="text" id="liveStreamTitle" placeholder="Live Broadcast Title (e.g., Morning Assembly — Oyigbo Campus)" />
+          <input type="url" id="liveStreamUrl" placeholder="Live Stream Embed / Video URL" />
+          <button class="btn btn-gold" onclick="startAdminLive()"><i class="fa-solid fa-circle-dot"></i> Go Live Now</button>
+        </div>
+        <div id="liveStreamDisplay"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SETTINGS (FACEBOOK-STYLE COVER + AVATAR, FONT SWITCHER, BLOCKED USERS, NOTIF SOUND) -->
+    <div id="settingsTab" class="portal-tab hidden">
+      <div class="card">
+        <h4><i class="fa-solid fa-user-pen"></i> Profile &amp; Dual Avatars (Primary &amp; Secondary Cover)</h4>
+        <div class="fb-profile-preview">
+          <div id="coverPreview" class="fb-cover">Secondary Cover Avatar</div>
+          <div id="avatarPreview" class="fb-avatar">TCIS</div>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-signature"></i>
+          <input type="text" id="setDisplayName" placeholder="Edit Display Name" />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-image"></i>
+          <input type="url" id="setPrimaryAvatar" placeholder="Primary Avatar Photo URL" />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-panorama"></i>
+          <input type="url" id="setSecondaryAvatar" placeholder="Secondary Cover Avatar URL" />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-font"></i>
+          <select id="setFontFamily" onchange="applyWebFont(this.value)">
+            <option value="'Segoe UI', sans-serif">Font: Default Sans</option>
+            <option value="Georgia, serif">Font: Classic Serif</option>
+            <option value="'Courier New', monospace">Font: Monospace</option>
+            <option value="'Trebuchet MS', sans-serif">Font: Modern Rounded</option>
+          </select>
+        </div>
+        <label class="rules-check">
+          <input type="checkbox" id="setNotifSound" checked />
+          <span>Enable Audible Notification Alerts</span>
+        </label>
+        <button class="btn btn-navy" onclick="saveProfileSettings()">Save Settings</button>
+      </div>
+    </div>
+
+    <!-- TAB 6: BACKEND ADMIN CONTROL CENTER -->
+    <div id="adminTab" class="portal-tab hidden">
+      <div class="card">
+        <h4><i class="fa-solid fa-user-shield"></i> Backend Admin Control Center</h4>
+        <p class="muted">Manage branch members, assign Branch Primary &amp; Vice Admins, edit Teachers' yearly subjects, review 5-report auto-restrictions, and moderate posts.</p>
+        <div id="adminBranchesEditor" class="role-box">
+          <h5>Add New School Branch</h5>
+          <div class="composer-row">
+            <input type="text" id="newBranchName" placeholder="e.g., TCIS Abuja Campus" />
+            <button class="btn btn-gold" onclick="addNewBranch()">Add Branch</button>
+          </div>
+        </div>
+        <h5>Branch Members &amp; Role Hierarchy</h5>
+        <div id="adminMembersList"></div>
+        <h5 style="margin-top:18px;">Branch Abuse &amp; Post Reports</h5>
+        <div id="adminReportsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIREBASE WEB SDK (COMPAT FOR ZERO-BUILD GITHUB PAGES HOSTING) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
