@@ -8,8 +8,8 @@ import { getAnalytics } from "firebase/analytics";
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAAAr871lCnx8-Pb_8iotXYZE06x-Gp-Ls",
-  authDomain: "tcgs-group-of-schools.firebaseapp.com",
-  databaseURL: "https://tcgs-group-of-schools-default-rtdb.firebaseio.com",
+  authDomain: "https://firebaseapp.com",
+  databaseURL: "https://firebaseio.com",
   projectId: "tcgs-group-of-schools",
   storageBucket: "tcgs-group-of-schools.firebasestorage.app",
   messagingSenderId: "364119808561",
@@ -17,10 +17,17 @@ const firebaseConfig = {
   measurementId: "G-GWYSJ5CJP0"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+const auth = firebase.auth();
+const db = firebase.firestore();
+let storage = null;
+try {
+  storage = firebase.storage();
+} catch (err) {
+  console.warn("Firebase Storage not initialized yet:", err);
+}
 
 const DEFAULT_ADMIN_EMAIL = "famousbestie162@gmail.com";
 const AFRICAN_COUNTRIES = [
