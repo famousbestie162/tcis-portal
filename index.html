@@ -293,6 +293,14 @@
 
     <!-- TAB 5: SETTINGS (FACEBOOK-STYLE COVER + AVATAR, FONT SWITCHER, BLOCKED USERS, NOTIF SOUND) -->
     <div id="settingsTab" class="portal-tab hidden">
+      <div class="card" style="margin-top:16px;">
+  <h3>Change Password</h3>
+  <input type="password" id="setCurrentPass" placeholder="Current Password" />
+  <input type="password" id="setNewPass" placeholder="New Password (min 6 chars)" />
+  <input type="password" id="setConfirmNewPass" placeholder="Confirm New Password" />
+  <button type="button" class="btn btn-navy" onclick="handleChangePassword()">Update Password</button>
+</div>
+
       <div class="card">
         <h4><i class="fa-solid fa-user-pen"></i> Profile &amp; Dual Avatars (Primary &amp; Secondary Cover)</h4>
         <div class="fb-profile-preview">
