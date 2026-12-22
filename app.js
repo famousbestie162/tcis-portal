@@ -122,6 +122,11 @@ async function handleRegister(e) {
   const pass = document.getElementById("regPassword").value;
   const confirm = document.getElementById("regConfirmPassword").value;
 
+  if (!fullName || !email || !pass) {
+    alert("Please fill in your name, email, and password.");
+    return;
+  }
+
   if (pass !== confirm) {
     alert("Passwords do not match.");
     return;
@@ -185,6 +190,10 @@ async function handleLogin(e) {
   if (e) e.preventDefault();
   const email = document.getElementById("loginEmail").value.trim();
   const pass = document.getElementById("loginPassword").value;
+  if (!email || !pass) {
+    alert("Please enter your email and password.");
+    return;
+  }
   try {
     await auth.signInWithEmailAndPassword(email, pass);
   } catch (err) {
@@ -254,11 +263,10 @@ function setupDashboardForUser() {
   document.getElementById("setPrimaryAvatar").value = u.primaryAvatar || "";
   document.getElementById("setSecondaryAvatar").value = u.secondaryAvatar || "";
   if (u.primaryAvatar) {
-    document.getElementById("avatarPreview").style.backgroundImage = `url('${u.primaryAvatar}')`;
-    document.getElementById("avatarPreview").textContent = "";
-  }
-  if (u.secondaryAvatar) {
-Use code with caution.
+    document.getElementById("avatarPreview").style.backgroundImage = url('${u.primaryAvatar}');
+document.getElementById("avatarPreview").textContent = "";
+}
+if (u.secondaryAvatar) {
 document.getElementById("coverPreview").style.backgroundImage = url('${u.secondaryAvatar}');
 document.getElementById("coverPreview").textContent = "";
 }
@@ -321,7 +329,7 @@ Audience: ${p.targetClass || "All"}
 ${p.text || ""}
 ${p.mediaUrl ? <p style="margin-top:8px;"><a href="${p.mediaUrl}" target="_blank" class="link-navy"><i class="fa-solid fa-photo-film"></i> View Attached Media</a></p> : ""}
 
-${isOwner ? <button class="btn btn-sm btn-outline" onclick="editPost('${doc.id}', \${(p.text || "").replace(//g, "")}\)"> Edit: ""} <button class="btn btn-sm btn-navy-border" onclick="reportTarget('${p.authorId}', '${p.authorRole}', '${doc.id}')"><i class="fa-solid fa-flag"></i> Report Post</button> ${isAdmin ?${p.isPinned ? "Unpin" : "Feature/Pin"}: ""} ${isAdmin ?${p.isRestricted ? "Un-restrict" : "Restrict Post"}: ""} </div>;
+${isOwner ? <button type="button" class="btn btn-sm btn-outline" onclick="editPost('${doc.id}', \${(p.text || "").replace(//g, "")}\)"> Edit: ""} <button type="button" class="btn btn-sm btn-navy-border" onclick="reportTarget('${p.authorId}', '${p.authorRole}', '${doc.id}')"><i class="fa-solid fa-flag"></i> Report Post</button> ${isAdmin ?${p.isPinned ? "Unpin" : "Feature/Pin"}: ""} ${isAdmin ?${p.isRestricted ? "Un-restrict" : "Restrict Post"}: ""} </div>;
 list.appendChild(div);
 });
 });
@@ -431,15 +439,13 @@ snap.forEach(doc => {
 const u = doc.data();
 if (u.uid === currentUserData.uid) return;
 const sameBranch = u.branch === currentUserData.branch;
-// Parents can only locate parents, teachers, and admins of the SAME branch
 if (!isStudent && !sameBranch) return;
-// Students can locate classmates across branches OR teachers/admins in their own branch
 if (isStudent && !sameBranch && u.role !== "student") return;
 const searchable = ${u.fullName} ${u.role} ${u.branch} ${u.studentClass || ""} ${u.studentSection || ""} ${u.familyName || ""} ${u.assignedSubjects || ""}.toLowerCase();
 if (q && !searchable.includes(q)) return;
 const card = document.createElement("div");
 card.className = "dir-card";
-card.innerHTML = <strong>${u.fullName}</strong> (${u.gender || ""})<br/> <span class="badge-navy">${u.branch} &bull; ${u.role.toUpperCase()}</span> ${u.studentClass ?Class: ${u.studentClass} (${u.studentSection}): ""} ${u.formTeacherClass ?Form Teacher: ${u.formTeacherClass}Subjects: ${u.assignedSubjects || ""}: ""} ${u.familyName ?Family: ${u.familyName}: ""} <button class="btn btn-sm btn-danger" style="margin-top:6px;" onclick="reportTarget('${u.uid}', '${u.role}', '')">Report</button>;
+card.innerHTML = <strong>${u.fullName}</strong> (${u.gender || ""})<br/> <span class="badge-navy">${u.branch} &bull; ${u.role.toUpperCase()}</span> ${u.studentClass ?Class: ${u.studentClass} (${u.studentSection}): ""} ${u.formTeacherClass ?Form Teacher: ${u.formTeacherClass}Subjects: ${u.assignedSubjects || ""}: ""} ${u.familyName ?Family: ${u.familyName}: ""} <button type="button" class="btn btn-sm btn-danger" style="margin-top:6px;" onclick="reportTarget('${u.uid}', '${u.role}', '')">Report</button>;
 grid.appendChild(card);
 });
 });
@@ -471,7 +477,7 @@ const d = doc.data();
 box.innerHTML = <div class="red-warning"><i class="fa-solid fa-circle-dot"></i> <strong>LIVE NOW:</strong> ${d.title} (Host: ${d.hostName})</div> ${d.url ?Open Live Video Stream: ""};
 });
 }
-// SETTINGS SAVE
+// SETTINGS SAVE & CHANGE PASSWORD
 async function saveProfileSettings() {
 const fullName = document.getElementById("setDisplayName").value.trim();
 const primaryAvatar = document.getElementById("setPrimaryAvatar").value.trim();
@@ -482,6 +488,35 @@ primaryAvatar,
 secondaryAvatar
 });
 alert("Profile & Dual Avatars updated!");
+}
+async function handleChangePassword() {
+const currentPass = document.getElementById("setCurrentPass").value;
+const newPass = document.getElementById("setNewPass").value;
+const confirmPass = document.getElementById("setConfirmNewPass").value;
+if (!currentPass || !newPass || !confirmPass) {
+alert("Please fill in all password fields.");
+return;
+}
+if (newPass.length < 6) {
+alert("New password must be at least 6 characters.");
+return;
+}
+if (newPass !== confirmPass) {
+alert("New passwords do not match.");
+return;
+}
+try {
+const user = auth.currentUser;
+const cred = firebase.auth.EmailAuthProvider.credential(user.email, currentPass);
+await user.reauthenticateWithCredential(cred);
+await user.updatePassword(newPass);
+document.getElementById("setCurrentPass").value = "";
+document.getElementById("setNewPass").value = "";
+document.getElementById("setConfirmNewPass").value = "";
+alert("Password updated successfully across Web Portal and Android Apps!");
+} catch (err) {
+alert("Could not update password: " + err.message);
+}
 }
 function applyWebFont(fontCss) {
 document.body.style.fontFamily = fontCss;
